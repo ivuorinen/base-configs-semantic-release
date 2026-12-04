@@ -292,9 +292,9 @@ __metadata:
   linkType: hard
 
 "@ivuorinen/config-checker@npm:^2.7.0":
-  version: 2.7.0
-  resolution: "@ivuorinen/config-checker@npm:2.7.0"
-  checksum: 10c0/9b61a47b65408a8a886e87b55e476fcb7ced51bd24bc06d9f225f91884516c92a52d608e8e22f870dab5c6915d4a51dc2fa97639eaf4b9d2090d26de00f5794f
+  version: 2.7.1
+  resolution: "@ivuorinen/config-checker@npm:2.7.1"
+  checksum: 10c0/cda1602c3104ad4c51885dbb30201e8609bbfd12ffcdb96623ee36012410284708b472456f6cfbc54a70cd0b6d9a7eef5bf5f47b9808e3f0a2576e7bd6878e17
   languageName: node
   linkType: hard
 
