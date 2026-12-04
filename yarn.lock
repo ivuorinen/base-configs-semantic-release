@@ -299,8 +299,8 @@ __metadata:
   linkType: hard
 
 "@ivuorinen/eslint-config@npm:^2.0.0":
-  version: 2.0.6
-  resolution: "@ivuorinen/eslint-config@npm:2.0.6"
+  version: 2.0.7
+  resolution: "@ivuorinen/eslint-config@npm:2.0.7"
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     "@ivuorinen/config-checker": "npm:^2.7.0"
@@ -309,7 +309,7 @@ __metadata:
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-jest: "npm:^29.15.1"
     globals: "npm:^17.4.0"
-  checksum: 10c0/3ef136265353061361cac6f0d910dd109700b2e33fcd866e13badca9462274ceb27f6d44e211b239bb7bafa2037167e13ccfe31a590990e4871dd10fdbc28ea8
+  checksum: 10c0/ffa4b31841a928f1a614fe62917be284b30880b4387c9dd981d79aa6d75f3b8fff4f0f29d3a98878989f4b8d8a642e802f512b1386d303023de428409f228d29
   languageName: node
   linkType: hard
 
