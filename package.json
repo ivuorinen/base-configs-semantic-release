@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@ivuorinen/eslint-config": "^2.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/commit-analyzer": "^14.0.0",
     "@semantic-release/release-notes-generator": "^14.1.0",
     "@types/node": "^26.6.5",
     "eslint": "^10.13.0",
