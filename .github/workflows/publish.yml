@@ -107,8 +107,12 @@ jobs:
         shell: bash
         run: yarn install --immutable --mode=skip-build
 
+      # The locked semantic-release, the version consumers get. The
+      # semantic-release-action used before ran the copy it bundles: 25.0.9 here
+      # while package.json was already on 26.
       - name: Semantic Release
-        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
+        shell: bash
+        run: yarn semantic-release
         env:
           # No NPM_TOKEN: @semantic-release/npm publishes via OIDC Trusted
           # Publishing using the id-token: write permission above, which also
