@@ -69,20 +69,22 @@ test("release-notes sections and hidden types are complete", () => {
     { type: "perf", section: "Performance" },
     { type: "revert", section: "Reverts" },
     { type: "chore", section: "Maintenance" },
-    { type: "docs", hidden: true },
-    { type: "style", hidden: true },
-    { type: "refactor", hidden: true },
-    { type: "test", hidden: true },
-    { type: "build", hidden: true },
-    { type: "ci", hidden: true },
+    { type: "docs", effect: "hidden" },
+    { type: "style", effect: "hidden" },
+    { type: "refactor", effect: "hidden" },
+    { type: "test", effect: "hidden" },
+    { type: "build", effect: "hidden" },
+    { type: "ci", effect: "hidden" },
   ]);
 });
 
+// conventionalcommits 10 reads only `effect`; the `hidden: true` flag of 9.x is
+// ignored, so a type keeps showing unless its effect is "hidden".
 test("every commit type that cuts a release is visible in the notes", () => {
   for (const type of ["feat", "fix", "perf", "chore"]) {
     const entry = types.find((t) => t.type === type);
     assert.ok(entry, `${type} missing from release-notes types`);
-    assert.ok(!entry.hidden, `${type} can cut a release but is hidden from the notes`);
+    assert.notStrictEqual(entry.effect, "hidden", `${type} can cut a release but is hidden from the notes`);
   }
 });
 

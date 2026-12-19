@@ -13,7 +13,8 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) `^22.19.0 || >=24.10.0` (the floor of `semantic-release` 25)
+- [Node.js](https://nodejs.org/) `>=26.13.0` (the floor of `semantic-release` 26)
+- [Corepack](https://github.com/nodejs/corepack#how-to-install), which Node.js 26 does not bundle; install it separately
 - [Yarn](https://yarnpkg.com/) 4.x (enabled via corepack)
 - [pre-commit](https://pre-commit.com/) for git hooks
 

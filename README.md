@@ -62,7 +62,7 @@ written. pnpm refuses unapproved install scripts and fails the install until you
 `pnpm approve-builds`. In both cases create the file by hand as above — without it semantic-release silently falls
 back to its built-in defaults (angular preset, none of the release rules above).
 
-Requires Node.js `^22.19.0 || >=24.10.0`, the floor of `semantic-release` 25 and its dependencies.
+Requires Node.js `>=26.13.0`, the floor of `semantic-release` 26 and its dependencies.
 
 ## Configuration
 
@@ -111,7 +111,7 @@ jobs:
         with:
           # No auth token: npm authenticates via OIDC trusted publishing.
           # Reads the Node version from a committed .nvmrc, so it never goes stale.
-          # No .nvmrc? Swap this line for: node-version: 24
+          # No .nvmrc? Swap this line for: node-version: 26
           node-version-file: ".nvmrc"
           registry-url: "https://registry.npmjs.org"
 
@@ -136,11 +136,11 @@ in scope.
 
 The Node version comes from `.nvmrc` — one file your editor, your local shell and
 CI all read, so the version cannot drift between them. `setup-node` fails outright
-if the file is absent, so swap in the commented `node-version: 24` line instead if
+if the file is absent, so swap in the commented `node-version: 26` line instead if
 you do not keep one.
 
 Either way, the release job's Node must satisfy this package's `engines` floor of
-`^22.19.0 || >=24.10.0` — `semantic-release` 25 does not run on anything older — and
+`>=26.13.0` — `semantic-release` 26 exits on anything older — and
 the release job is the one holding your release credentials.
 
 ## Documentations
