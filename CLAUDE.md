@@ -78,9 +78,11 @@ Plugins that `semantic-release` already ships (`commit-analyzer`,
 `release-notes-generator`, `npm`, `github`) are **not** declared here — they
 resolve from its own tree, and pinning them separately only creates version drift
 when `semantic-release` moves. `conventional-changelog-conventionalcommits` is the
-exception and must stay direct (see Gotchas). `commit-analyzer` and
-`release-notes-generator` appear as devDependencies only because the tests import
-them, on the same range `semantic-release` uses.
+exception and must stay direct (see Gotchas). The tests import `commit-analyzer` and
+`release-notes-generator` from `semantic-release`'s tree as well, so the suite runs the
+exact copies a release loads. Do not add them back as devDependencies: v3.0.13 shipped
+`semantic-release` 26, whose writer 9 cannot render the 9.x preset, while devDependencies
+on the old majors kept the suite green.
 
 ## Gotchas
 
@@ -88,16 +90,18 @@ them, on the same range `semantic-release` uses.
   `preset.mjs` imports it, and without it every release fails on that import
 - Both analyzing plugins get the preset as `config: <absolute path to preset.mjs>`, never
   `preset: "conventionalcommits"`. A named preset is resolved from the plugin's own location, which in a consumer's
-  tree finds the hoisted copy rather than this package's: every `@ivuorinen/base-configs` install hoists the 10.x of
+  tree finds the hoisted copy rather than this package's: `@ivuorinen/base-configs` installs hoisted the major of
   `@commitlint/config-conventional`, and releases failed with `Missing helper`. A `config` module is called without
   `presetConfig`, so the release-notes sections live in `preset.mjs`
 - The `angular` preset cannot parse the `!` in `chore(deps)!:` — commits become invisible to semantic-release
 - Plugin order matters: commit-analyzer must come first, release-notes-generator second
 - `conventional-changelog-conventionalcommits` must stay on the major that `semantic-release`'s own
-  `release-notes-generator` can render. 10.x needs `conventional-changelog-writer@9`, but release-notes-generator 14
-  ships writer 8: 10.0–10.3 rendered notes with only the version heading, and 10.4 fails the release with
-  `Missing helper`. Keep `^9` until a stable release-notes-generator moves to writer 9;
-  `test/release-notes.test.mjs` renders real notes and fails on a mismatch
+  `release-notes-generator` can render. release-notes-generator 15 ships `conventional-changelog-writer@9`, which
+  renders 10.x and fails 9.x with `headerPartial is not a function`; writer 8 (release-notes-generator 14) was the
+  reverse, failing 10.x with `Missing helper`. `test/release-notes.test.mjs` renders real notes with the generator
+  `semantic-release` ships and fails on a mismatch
+- conventionalcommits 10 hides a commit type with `effect: "hidden"`. The 9.x `hidden: true` flag is silently ignored,
+  so the type shows up in the notes again
 
 ---
 

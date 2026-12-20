@@ -13,10 +13,12 @@ const notesOptions = config.plugins.find(
     plugin[0] === "@semantic-release/release-notes-generator",
 )[1];
 
-// Renders notes with the writer semantic-release ships, so a preset major that
-// writer cannot render fails here instead of at release time. The
-// conventionalcommits 10.0–10.3 presets rendered only the version heading under
-// conventional-changelog-writer 8, and 10.4 throws "Missing helper".
+// Renders notes with the release-notes-generator semantic-release ships (this
+// package declares no copy of its own), so a preset major that its writer
+// cannot render fails here instead of at release time. Under writer 8 the
+// conventionalcommits 10.0–10.3 presets rendered only the version heading and
+// 10.4 throws "Missing helper"; under writer 9 the 9.x preset throws
+// "headerPartial is not a function".
 test("release notes list commits under their sections", async () => {
   const commit = (message, hash) => ({
     hash: hash.repeat(40),

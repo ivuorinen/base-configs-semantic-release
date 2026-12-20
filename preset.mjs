@@ -7,11 +7,15 @@ import createPreset from "conventional-changelog-conventionalcommits";
 // import conventional-changelog-conventionalcommits from its own install
 // location first and the project root second. In a consumer's tree neither is
 // this package's dependency: it is whichever copy npm or Yarn hoisted to the
-// root. Every @ivuorinen/base-configs install hoists the 10.x that
-// @commitlint/config-conventional depends on, and 10.x fails
-// release-notes-generator 14 with "Missing helper", so the consumer's release
-// failed. A path reaches this file in any tree, and the import above resolves
-// from here, so the plugins always get the ^9 this package declares.
+// root. @ivuorinen/base-configs installs hoisted the major that
+// @commitlint/config-conventional depends on, which the writer then shipped by
+// semantic-release could not render ("Missing helper"), so the consumer's
+// release failed. A path reaches this file in any tree, and the import above
+// resolves from here, so the plugins always get the major this package
+// declares: the one the writer semantic-release ships renders.
+//
+// conventionalcommits 10 hides a type with `effect: "hidden"`; the 9.x
+// `hidden: true` flag is ignored and would put the type back in the notes.
 
 export const types = [
   { type: "feat", section: "Features" },
@@ -19,12 +23,12 @@ export const types = [
   { type: "perf", section: "Performance" },
   { type: "revert", section: "Reverts" },
   { type: "chore", section: "Maintenance" },
-  { type: "docs", hidden: true },
-  { type: "style", hidden: true },
-  { type: "refactor", hidden: true },
-  { type: "test", hidden: true },
-  { type: "build", hidden: true },
-  { type: "ci", hidden: true },
+  { type: "docs", effect: "hidden" },
+  { type: "style", effect: "hidden" },
+  { type: "refactor", effect: "hidden" },
+  { type: "test", effect: "hidden" },
+  { type: "build", effect: "hidden" },
+  { type: "ci", effect: "hidden" },
 ];
 
 /**

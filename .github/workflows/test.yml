@@ -23,11 +23,11 @@ jobs:
 
     strategy:
       fail-fast: false
-      # The floors must match engines.node in package.json (^22.19.0 || >=24.10.0),
-      # so the support range this package advertises is one it has been run on.
+      # The floor must match engines.node in package.json (>=26.13.0), so the
+      # support range this package advertises is one it has been run on.
       # 26 is the .nvmrc line the release job uses.
       matrix:
-        node-version: ["22.19.0", "24.10.0", "26"]
+        node-version: ["26.13.0", "26"]
 
     steps:
       - name: Checkout

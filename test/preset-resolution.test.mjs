@@ -15,11 +15,12 @@ const optionsFor = (name) => config.plugins.find((p) => Array.isArray(p) && p[0]
 /**
  * Rebuild the layout a consumer's install produces: the plugin at the project
  * root, next to a conventional-changelog-conventionalcommits that is not this
- * package's dependency. In an `@ivuorinen/base-configs` install that is the 10.x
- * `@commitlint/config-conventional` hoists; here it is a stand-in that throws, so
- * loading it in any way fails the test. The plugin is copied, not linked,
- * because Node resolves a symlink to its real path, which would put it back
- * next to this repository's own preset. Its dependencies are linked from here.
+ * package's dependency. In a consumer's tree that is the plugin's own copy or
+ * whichever one `@commitlint/config-conventional` hoists; here it is a stand-in
+ * that throws, so loading it in any way fails the test. The plugin is copied,
+ * not linked, because Node resolves a symlink to its real path, which would put
+ * it back next to this repository's own preset. Its other dependencies are
+ * linked from here; the stand-in takes the place of its own preset dependency.
  * @param {import("node:test").TestContext} t Removes the project after the test.
  * @param {string} plugin The plugin package to place at the project root.
  * @returns {{project: string, entry: string}} The project directory and the
@@ -35,6 +36,7 @@ function consumerTree(t, plugin) {
 
   const { dependencies } = JSON.parse(fs.readFileSync(path.join(target, "package.json"), "utf8"));
   for (const dependency of Object.keys(dependencies)) {
+    if (dependency === "conventional-changelog-conventionalcommits") continue;
     const link = path.join(nodeModules, dependency);
     fs.mkdirSync(path.dirname(link), { recursive: true });
     fs.symlinkSync(fs.realpathSync(path.join(root, "node_modules", dependency)), link, "dir");
