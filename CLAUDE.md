@@ -10,7 +10,8 @@ Shareable semantic-release configuration using the `conventionalcommits` preset,
 - `index.d.ts`, `index.d.cts`, `index.d.mts` — published type declarations; typed `Options`, not `GlobalConfig`.
   `exports` serves `.d.mts` to `import` and `.d.cts` to `require`; keep all three in step
 - `scripts/postinstall.cjs` — auto-creates `.releaserc.json` in consuming projects
-- `.releaserc.json` — this repo's own release config, extends `./index.cjs`
+- `.releaserc.json` — this repo's own release config, extends `./index.cjs`. `successCommentCondition: false` stops the
+  release commenting on merged PRs, which its token may not do; consumers keep the comments
 - `tsconfig.json` — exists only to typecheck the declaration files and `test/types`
 - `test/release-rules.test.mjs` — asserts the release each commit pattern produces
 - `test/config-shape.test.mjs` — asserts the plugin chain, preset, and exports map
